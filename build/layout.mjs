@@ -28,8 +28,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 <link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${R}favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="${R}favicon.png">
-<link rel="preload" href="${R}fonts/RobotoSlab-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${R}fonts/CormorantGaramond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${R}fonts/Manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}
 <link rel="stylesheet" href="${R}assets/css/main.css?v=${VERSION}">
 <script src="${R}assets/js/config.js?v=${VERSION}"></script>
