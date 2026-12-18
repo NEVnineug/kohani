@@ -32,8 +32,8 @@ URL товарів, категорій і статей збережено так
 
 ## Публікація
 
-* **GitHub Pages**: Settings → Pages → Source: `Deploy from a branch`, гілка з цим кодом, папка `/docs`.
-* **Власний домен**: скопіюйте вміст `docs/` у корінь сайту. `404.html` уже налаштовано.
+* **GitHub Pages** (налаштовано): workflow `.github/workflows/static.yml` при кожному пуші збирає сайт і публікує папку `docs/`. Settings → Pages → Source має бути `GitHub Actions`. Адреса: https://nevnineug.github.io/kohani/
+* **Власний домен**: скопіюйте вміст `docs/` у корінь сайту. Якщо сайт лежить не в корені домену, збирайте з `BASE_PATH=/шлях/ node build/index.mjs`: це потрібно лише для сторінки `404.html`.
 
 ## Заявки (обов'язково підключити)
 

@@ -56,8 +56,15 @@ write('/blog/', blogList(ctx));
 for (const b of blog) write(`/${b.slug}/`, article(ctx, b));
 write('/checkout/', checkout(ctx));
 write('/profile/favorites/', favorites(ctx));
-const base404 = `<script>(function(){var h=location.hostname,b=/github\\.io$/.test(h)?'/'+location.pathname.split('/')[1]+'/':'/';document.write('<base href="'+b+'">');document.documentElement.setAttribute('data-root',b)})()</script>`;
-write('/404.html', notFound(ctx).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + base404));
+// 404.html is served at any depth, so it needs root-absolute URLs. BASE_PATH is the site's path on the host:
+// '/' for a custom domain, '/kohani/' for GitHub Pages (the Pages workflow passes it in).
+const BASE = ('/' + (process.env.BASE_PATH || '/').replace(/^\/+|\/+$/g, '') + '/').replace(/\/+/g, '/');
+const abs = (u) => BASE + u.replace(/^\.\//, '');
+const html404 = notFound(ctx)
+  .replace(/(href|src)="(?!https?:|#|mailto:|tel:|viber:|data:|\/)([^"]*)"/g, (_, a, u) => `${a}="${abs(u)}"`)
+  .replace(/srcset="([^"]*)"/g, (_, v) => `srcset="${v.split(',').map((x) => { const [u, w] = x.trim().split(/\s+/); return /^(https?:|\/)/.test(u) ? x.trim() : abs(u) + (w ? ' ' + w : ''); }).join(', ')}"`)
+  .replace(/data-root="[^"]*"/, `data-root="${BASE}"`);
+write('/404.html', html404);
 
 // assets
 const copyDir = (src, dst) => {
