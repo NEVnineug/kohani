@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /checkout/
+Disallow: /profile/
+Sitemap: https://kohani.com.ua/sitemap.xml
